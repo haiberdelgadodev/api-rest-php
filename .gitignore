@@ -1,0 +1,15 @@
+# Credenciales
+.env
+config/config.php
+
+# Dependencias de Composer
+vendor/
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
