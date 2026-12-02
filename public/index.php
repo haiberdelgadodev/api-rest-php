@@ -16,7 +16,7 @@ require_once __DIR__ . "/../src/ProductControler.php";
 require_once __DIR__ . "/../src/AuthControler.php";
 require_once __DIR__ . "/../src/UserController.php";
 
-header("Acces-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
 $method = $_SERVER["REQUEST_METHOD"];
@@ -67,10 +67,20 @@ switch ($method) {
         }
         break;    
     case 'PUT':
-        $productController->update();
+        if ($page == "/") {
+            $productController->update();
+        } else {
+            http_response_code(404);
+            echo json_encode(["message" => "Ruta no encontrada"]);
+        }
         break;        
     case 'DELETE': 
-        $productController->delete();
+        if ($page == "/") {
+            $productController->delete();
+        } else {
+            http_response_code(404);
+            echo json_encode(["message" => "Ruta no encontrada"]);
+        }
         break;
     default:
         http_response_code(405);

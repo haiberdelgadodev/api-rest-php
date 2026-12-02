@@ -14,7 +14,7 @@ foreach ($env as $clave => $valor) {
 
 require_once __DIR__ . "/../src/AuthControler.php";
 
-header("Acces-Control-Allow-Origin: *");
+header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
 $method = $_SERVER["REQUEST_METHOD"];
